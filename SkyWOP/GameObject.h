@@ -8,6 +8,21 @@
 //forward declaration, only using a reference/pointer
 class Mesh;
 
+// Helpful aliases of World Values
+// Position - X, Y, Z?
+using Position = DirectX::SimpleMath::Vector3;
+// Rotation - X, Y, Z?
+using Rotation = DirectX::SimpleMath::Vector3;
+// Scale - X, Y, Z?
+using Scale = DirectX::SimpleMath::Vector3;
+
+//struct of common world values
+struct WorldValues {
+	Position position;
+	Rotation rotation;
+	Scale scale;
+};
+
 /*
 * A gameobject is a rendered instance of a mesh, which is geometry
 */

@@ -2,6 +2,9 @@
 #include "GameObject.h"
 #include "Player.hpp"
 
+// Number of limbs the player has
+constexpr size_t LIMB_COUNT = 4;
+
 class PlayerLimb :
     public GameObject
 {
@@ -10,7 +13,8 @@ public:
     // No default constructor as we need the parent Player
     PlayerLimb() = delete;
 
-    PlayerLimb(const Player& parentPlayer);
+    enum class LimbType;
+    PlayerLimb(const Player& parentPlayer, const LimbType type);
 
     static void InitLimbs(std::vector<GameObject>& gameObjects, const Player& parentPlayer);
 
@@ -18,6 +22,14 @@ public:
 private:
 /// Public Data ///
 public:
+    // Types of limb
+    enum class LimbType {
+        ArmLeft,
+        ArmRight,
+        LegLeft,
+        LegRight
+    };
+
     std::string asht = "PlayerLimb";
 /// Private Data ///
 private:
