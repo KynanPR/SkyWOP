@@ -3,6 +3,7 @@
 #include "Game.h"
 #include "GeometryBuilder.h"
 #include "Player.hpp"
+#include "PlayerLimb.hpp"
 
 /*quick way to configure a GameObject
 * gameObject - IN/OUT GameObject
@@ -20,7 +21,11 @@ void Game::Load()
 	Mesh& cubeMesh = BuildCube(d3d.GetMeshMgr());
 
 	// Player Load. Ensure player is at first
-	mGameObjects.emplace(mGameObjects.begin(), Player());
+
+	const Player& player = static_cast<Player&>(*mGameObjects.emplace(mGameObjects.begin(), Player()));
+	PlayerLimb::InitLimbs(mGameObjects, player);
+
+
 
 	// Setup some test walls for spacial reference
 	//back wall
@@ -60,6 +65,11 @@ void Game::Release()
 	mpFontBatch = nullptr;
 	delete mpFont;
 	mpFont = nullptr;
+}
+
+Game::Game()
+{
+	mGameObjects.reserve(kMaxGameObjects);
 }
 
 void Game::Update(float dTime)

@@ -156,7 +156,10 @@ Mesh& BuildCube(MeshMgr& mgr, std::string meshName/* = "box" */)
 
 Mesh& BuildPlayerCube(MeshMgr& mgr)
 {
-	return BuildCube(mgr, "PlayerCube");
+	static bool isAlreadyBuilt = false;
+	auto& mesh = isAlreadyBuilt ? mgr.GetMesh("PlayerCube") : BuildCube(mgr, "PlayerCube");
+	isAlreadyBuilt = true;
+	return mesh;
 }
 
 Mesh& BuildSphere(MeshMgr& mgr, int LatLines, int LongLines)

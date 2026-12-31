@@ -2,10 +2,12 @@
 #include "WindowUtils.h"
 #include "D3D.h"
 #include "GeometryBuilder.h"
+#include "PlayerLimb.hpp"
 
 Player::Player() :
 	GameObject()
 {
+	GameObject::asht = "Player";
 	using namespace DirectX::SimpleMath;
 	MyD3D& d3d = WinUtil::Get().GetD3D();
 	// Create the player mesh and init game object with it
@@ -27,5 +29,4 @@ Player::Player() :
 	mat.pTextureRV = d3d.GetCache().LoadTexture(&d3d.GetDevice(), std::string(defaultTextureFile));
 	mat.texture = std::string(defaultTextureFile);
 	GameObject::SetOverrideMat(mat);
-	
 }

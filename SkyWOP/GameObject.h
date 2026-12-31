@@ -148,6 +148,7 @@ private:
 
 /// Public Data ///
 public:
+	std::string asht = "GameObject";
 
 /// Private Data ///
 private:
@@ -162,6 +163,7 @@ private:
 	Material mOverrideMaterial;		//an alternate material to the one in the Mesh
 	bool mUseOverrideMat = false;	//should we actually be using it?
 };
+
 
 #endif
 

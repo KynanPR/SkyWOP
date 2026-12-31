@@ -12,13 +12,15 @@ public:
 
     PlayerLimb(const Player& parentPlayer);
 
+    static void InitLimbs(std::vector<GameObject>& gameObjects, const Player& parentPlayer);
+
 /// Private Methods ///
 private:
 /// Public Data ///
 public:
+    std::string asht = "PlayerLimb";
 /// Private Data ///
 private:
-
 
 };
 

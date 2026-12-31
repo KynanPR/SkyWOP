@@ -21,6 +21,8 @@ private:
 
 /// Public Data ///
 public:
+    std::string asht = "Player";
+
 
 /// Private Data ///
 private:
