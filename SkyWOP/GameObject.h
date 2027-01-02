@@ -54,6 +54,10 @@ public:
 	// Set up with constant scale
 	void SetUp(const Mesh& mesh, const DirectX::SimpleMath::Vector3& position, const float scale, const DirectX::SimpleMath::Vector3& rotation);
 
+	void Update();
+
+	virtual void Render();
+
 	// Getters
 	
 	/// <summary>
@@ -158,12 +162,12 @@ public:
 	/// </summary>
 	void ClearParent();
 
+
 /// Private Methods ///
 private:
 
 /// Public Data ///
 public:
-	std::string asht = "GameObject";
 
 /// Private Data ///
 private:

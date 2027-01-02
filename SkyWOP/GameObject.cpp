@@ -46,6 +46,11 @@ void GameObject::SetUp(const Mesh& mesh, const DirectX::SimpleMath::Vector3& pos
 	SetUp(mesh, position, DirectX::SimpleMath::Vector3(scale, scale, scale), rotation);
 }
 
+void GameObject::Render()
+{
+	WinUtil::Get().GetD3D().GetFX().Render(*this);
+}
+
 const DirectX::SimpleMath::Vector3 GameObject::GetPositionGlobal() const
 {
 	if (mHasParent) {

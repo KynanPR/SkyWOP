@@ -29,9 +29,9 @@ public:
 	const DirectX::SimpleMath::Vector3 mDefCamPos = { 0, 10, 0 };
 	DirectX::SimpleMath::Vector3 mCamPos = mDefCamPos;
 
-	//stick all GameObjects in a vector.
+	// All top level GameObjects
 	// Max size of kMaxGameObjects, will be reserved on construction of Game
-	std::vector<GameObject> mGameObjects;
+	std::vector<GameObject*> mpGameObjects; // Need to move to being a vector of refs/pointers to avoid Object Slicing
 
 private:
 

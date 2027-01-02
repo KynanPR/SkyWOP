@@ -33,7 +33,6 @@ constexpr WorldValues kDefaultLimbValues[LIMB_COUNT] = {
 PlayerLimb::PlayerLimb(const Player& parentPlayer, const LimbType type) :
 	GameObject()	
 {
-	GameObject::asht = "Limb";
 	using namespace DirectX::SimpleMath;
 	
 	GameObject::SetParent(parentPlayer);
@@ -60,12 +59,4 @@ PlayerLimb::PlayerLimb(const Player& parentPlayer, const LimbType type) :
 	mat.pTextureRV = d3d.GetCache().LoadTexture(&d3d.GetDevice(), std::string(defaultTextureFile));
 	mat.texture = std::string(defaultTextureFile);
 	GameObject::SetOverrideMat(mat);
-}
-
-void PlayerLimb::InitLimbs(std::vector<GameObject>& gameObjects, const Player& parentPlayer)
-{
-	// Create limbs, on of each type
-	for (size_t i = 0; i < LIMB_COUNT; ++i) {
-		gameObjects.emplace_back(PlayerLimb(parentPlayer, static_cast<LimbType>(i)));
-	}
 }

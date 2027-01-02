@@ -4,10 +4,11 @@
 #include "GeometryBuilder.h"
 #include "PlayerLimb.hpp"
 
+
+
 Player::Player() :
 	GameObject()
 {
-	GameObject::asht = "Player";
 	using namespace DirectX::SimpleMath;
 	MyD3D& d3d = WinUtil::Get().GetD3D();
 	// Create the player mesh and init game object with it
@@ -29,4 +30,39 @@ Player::Player() :
 	mat.pTextureRV = d3d.GetCache().LoadTexture(&d3d.GetDevice(), std::string(defaultTextureFile));
 	mat.texture = std::string(defaultTextureFile);
 	GameObject::SetOverrideMat(mat);
+
+	// Initialse Limbs
+	InitLimbs();
+
+}
+
+void Player::InitLimbs()
+{
+	mLimbs.reserve(LIMB_COUNT);
+
+	// Create limbs, one of each type
+	for (size_t i = 0; i < LIMB_COUNT; ++i) {
+		mLimbs.emplace_back(PlayerLimb(*this, static_cast<PlayerLimb::LimbType>(i)));
+	}
+}
+
+void Player::Render()
+{
+	// Render self
+	GameObject::Render();
+
+	// Render limbs
+	for (PlayerLimb& limb : mLimbs)
+		limb.Render();
+	
+}
+
+void Player::HandleKeyboardInput(const char key)
+{
+	//switch (key)
+	//{
+	//	case ''
+	//default:
+	//	break;
+	//}
 }

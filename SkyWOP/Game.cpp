@@ -20,27 +20,27 @@ void Game::Load()
 	Mesh& quadMesh = BuildQuad(d3d.GetMeshMgr());
 	Mesh& cubeMesh = BuildCube(d3d.GetMeshMgr());
 
-	// Player Load. Ensure player is at first
-
-	const Player& player = static_cast<Player&>(*mGameObjects.emplace(mGameObjects.begin(), Player()));
-	PlayerLimb::InitLimbs(mGameObjects, player);
-
-
+	// Player Load. Ensure player is at first index
+	//Player& player = static_cast<Player&>(*mpGameObjects.emplace(mpGameObjects.begin(), Player()));
+	Player* player = new Player();
+	mpGameObjects.push_back(player);
 
 	// Setup some test walls for spacial reference
 	//back wall
-	GameObject& backWall = mGameObjects.emplace_back();
-	backWall.SetUp(quadMesh, Vector3(0, 0.5f, 3), Vector3(3, 1, 1.5f), Vector3(-PI / 2, 0, 0));
-	Material mat = backWall.GetMesh().GetSubMesh(0).material;
+	GameObject* backWall = new GameObject();
+	mpGameObjects.push_back(backWall);
+	backWall->SetUp(quadMesh, Vector3(0, 0.5f, 3), Vector3(3, 1, 1.5f), Vector3(-PI / 2, 0, 0));
+	Material mat = backWall->GetMesh().GetSubMesh(0).material;
 	mat.gfxData.Set(Vector4(1, 1, 1, 0), Vector4(1, 1, 1, 0), Vector4(1, 1, 1, 1));
 	mat.pTextureRV = d3d.GetCache().LoadTexture(&d3d.GetDevice(), "wall.dds");
 	mat.texture = "wall.dds";
-	backWall.SetOverrideMat(mat);
+	backWall->SetOverrideMat(mat);
 
 	//left wall
-	GameObject& leftWall = mGameObjects.emplace_back();
-	leftWall.SetUp(quadMesh, Vector3(-2, 0.5f, 0), Vector3(3, 1, 1.5f), Vector3(-PI / 2, -PI / 2, 0));
-	leftWall.SetOverrideMat(mat);
+	GameObject* leftWall = new GameObject();
+	mpGameObjects.push_back(leftWall);
+	leftWall->SetUp(quadMesh, Vector3(-2, 0.5f, 0), Vector3(3, 1, 1.5f), Vector3(-PI / 2, -PI / 2, 0));
+	leftWall->SetOverrideMat(mat);
 
 	//the sun
 	d3d.GetFX().SetupDirectionalLight(0, true, Vector3(-0.7f, -0.7f, 0.7f), Vector3(0.47f, 0.47f, 0.47f), Vector3(0.15f, 0.15f, 0.15f), Vector3(0.25f, 0.25f, 0.25f));
@@ -69,7 +69,7 @@ void Game::Release()
 
 Game::Game()
 {
-	mGameObjects.reserve(kMaxGameObjects);
+	mpGameObjects.reserve(kMaxGameObjects);
 }
 
 void Game::Update(float dTime)
@@ -91,9 +91,13 @@ void Game::RenderGame(float dTime)
 
 	SetUpCamera(d3d);
 
-	//render all GameObjects
-	for (auto& gameObject : mGameObjects)
-		d3d.GetFX().Render(gameObject);
+	// Render all top level GameObjects
+	for (auto pGameObject : mpGameObjects)
+		pGameObject->Render();
+
+	//GameObject* test = mpGameObjects.at(0);
+	//reinterpret_cast<Player*>(test);
+	//test->Render();
 
 	d3d.EndRender();
 }
@@ -127,32 +131,38 @@ LRESULT Game::WindowsMssgHandler(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPar
 	case WM_CHAR:
 		switch (wParam)
 		{
-		case 27:
-		case 'q':
-		case 'Q':
+		case (VK_ESCAPE):
 			PostQuitMessage(0);
 			return 0;
-		case 'a':
-			mCamPos.y += camInc;
+		default:
+			//static_cast<Player&>(mpGameObjects.at(0)).HandleKeyboardInput(wParam);
 			break;
-		case 'z':
-			mCamPos.y -= camInc;
-			break;
-		case 'd':
-			mCamPos.x -= camInc;
-			break;
-		case 'f':
-			mCamPos.x += camInc;
-			break;
-		case 'w':
-			mCamPos.z += camInc;
-			break;
-		case 's':
-			mCamPos.z -= camInc;
-			break;
-		case ' ':
-			mCamPos = mDefCamPos;
-			break;
+		//case 27:
+		//case 'q':
+		//case 'Q':
+		//	PostQuitMessage(0);
+		//	return 0;
+		//case 'a':
+		//	mCamPos.y += camInc;
+		//	break;
+		//case 'z':
+		//	mCamPos.y -= camInc;
+		//	break;
+		//case 'd':
+		//	mCamPos.x -= camInc;
+		//	break;
+		//case 'f':
+		//	mCamPos.x += camInc;
+		//	break;
+		//case 'w':
+		//	mCamPos.z += camInc;
+		//	break;
+		//case 's':
+		//	mCamPos.z -= camInc;
+		//	break;
+		//case ' ':
+		//	mCamPos = mDefCamPos;
+		//	break;
 		}
 	}
 	//default message handling (resize window, full screen, etc)
